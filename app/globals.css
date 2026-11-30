@@ -17,7 +17,7 @@
   --color-border: #e2e8f0;
 
   /* Typography */
-  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
 
   /* Font sizes */
   --text-hero: 3.5rem;
@@ -65,7 +65,7 @@
   .btn-primary {
     @apply inline-flex items-center justify-center
            gap-2 rounded-button bg-primary
-           px-6 py-3 text-sm font-semibold text-white
+           px-6 py-2.5 text-sm font-semibold text-white
            transition-colors duration-200
            hover:bg-primary-hover;
   }
@@ -73,14 +73,14 @@
   .btn-secondary {
     @apply inline-flex items-center justify-center
            gap-2 rounded-button border border-primary
-           px-6 py-3 text-sm font-semibold text-primary
+           px-6 py-2.5 text-sm font-semibold text-primary
            transition-colors duration-200
            hover:bg-primary-light;
   }
 
   .service-card {
     @apply rounded-card border border-border
-           bg-background p-6 shadow-card
+           bg-background p-5 shadow-card
            transition-shadow duration-200
            hover:shadow-card-hover;
   }
@@ -91,7 +91,7 @@
   }
 
   .section-title {
-    @apply text-3xl md:text-section font-extrabold;
+    @apply text-[27px] md:text-[28px] font-extrabold;
   }
 
   .section {
@@ -101,4 +101,11 @@
 
 body {
   font-family: var(--font-sans);
+}
+
+html { scroll-behavior: smooth; }
+
+.laptop-screen {
+  left: 22.4%; top: 17.1%; width: 70.6%; height: 55.4%;
+  clip-path: polygon(8.6% 7.5%, 100% 0, 94.2% 100%, 0 95.3%);
 }
