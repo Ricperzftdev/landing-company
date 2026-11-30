@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <>
       <NavBar />
-      <main>
+      <main className="pt-16">
         <Hero />
         <Services />
         <Process />

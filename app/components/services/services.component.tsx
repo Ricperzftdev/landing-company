@@ -23,7 +23,7 @@ const services = [
 
 export const Services = () => {
   return (
-    <section id="servicios" className="container-site scroll-mt-8 py-8 md:py-4">
+    <section id="servicios" className="container-site scroll-mt-20 py-8 md:py-4">
       <Heading
         eyebrow="Servicios"
         title="Lo que hacemos"

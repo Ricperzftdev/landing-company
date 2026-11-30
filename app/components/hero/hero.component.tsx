@@ -5,7 +5,7 @@ export const Hero = () => {
   return (
     <section
       id="inicio"
-      className="container-site grid items-center gap-5 pb-8 pt-10 md:min-h-102.5 md:grid-cols-[.95fr_1.05fr] md:gap-0 md:pb-3 md:pt-6"
+      className="container-site grid scroll-mt-20 items-center gap-5 pb-8 pt-10 md:min-h-102.5 md:grid-cols-[.95fr_1.05fr] md:gap-0 md:pb-3 md:pt-6"
     >
       <div className="relative z-10 max-w-118.75">
         <span className="inline-flex rounded-full bg-primary-light px-3 py-1 text-sm font-semibold text-primary">

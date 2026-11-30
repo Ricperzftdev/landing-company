@@ -24,7 +24,7 @@ export const Portfolio = () => {
   return (
     <section
       id="portafolio"
-      className="container-site scroll-mt-8 py-7 md:py-5"
+      className="container-site scroll-mt-20 py-7 md:py-5"
     >
       <Heading eyebrow="Portafolio" title="Algunos proyectos" />
       <div className="mt-6 grid gap-4 md:grid-cols-3 md:gap-5">
