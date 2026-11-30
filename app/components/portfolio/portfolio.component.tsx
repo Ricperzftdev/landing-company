@@ -1,0 +1,68 @@
+﻿import Image from "next/image";
+import { Heading } from "../common/heading.component";
+import { Icon } from "../common/icon.component";
+
+const projects = [
+  {
+    image: "/images/project-01.jpg",
+    name: "SaborCasero",
+    description: "Landing page para un servicio de comida a domicilio.",
+  },
+  {
+    image: "/images/project-02.jpg",
+    name: "Dermovital",
+    description: "Landing page para un centro de estética.",
+  },
+  {
+    image: "/images/project-03.jpg",
+    name: "ConstruyeHoy",
+    description: "Landing page para una empresa de remodelaciones.",
+  },
+];
+
+export const Portfolio = () => {
+  return (
+    <section
+      id="portafolio"
+      className="container-site scroll-mt-8 py-7 md:py-5"
+    >
+      <Heading eyebrow="Portafolio" title="Algunos proyectos" />
+      <div className="mt-6 grid gap-4 md:grid-cols-3 md:gap-5">
+        {projects.map((project) => (
+          <article
+            key={project.name}
+            className="overflow-hidden rounded-card border border-border bg-white shadow-card"
+          >
+            <div className="relative h-37.5 overflow-hidden md:h-30">
+              <Image
+                src={project.image}
+                alt={`Imagen de ejemplo del proyecto ${project.name}`}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="flex items-start justify-between gap-3 px-5 py-3">
+              <div>
+                <h3 className="text-sm font-bold">{project.name}</h3>
+                <p className="mt-0.5 text-[12px] leading-[1.35]">
+                  {project.description}
+                </p>
+              </div>
+              <a
+                href={project.image}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Ver imagen del proyecto ${project.name}`}
+                className="mt-1 shrink-0 text-primary"
+              >
+                <Icon name="external" className="h-4 w-4" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
