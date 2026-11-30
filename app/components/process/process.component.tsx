@@ -3,16 +3,16 @@ import { Icon } from "../common/icon.component";
 
 const steps = [
   {
-    title: "Conversamos",
-    description: "Nos cuentas sobre tu negocio y tus objetivos.",
+    title: "Let's talk",
+    description: "Tell us about your business and your goals.",
   },
   {
-    title: "Creamos tu landing page",
-    description: "Diseñamos y desarrollamos una propuesta a tu medida.",
+    title: "We build your landing page",
+    description: "We design and develop a solution tailored to you.",
   },
   {
-    title: "Lanzamos",
-    description: "Publicamos tu página y queda lista para recibir clientes.",
+    title: "We launch",
+    description: "We publish your page, ready to welcome new customers.",
   },
 ];
 
@@ -20,9 +20,9 @@ export const Process = () => {
   return (
     <section className="container-site py-7 md:py-10">
       <Heading
-        eyebrow="Nuestro proceso"
-        title="Así trabajamos"
-        subtitle="Un proceso simple, cercano y sin complicaciones."
+        eyebrow="Our process"
+        title="How we work"
+        subtitle="A simple, personal process without the hassle."
       />
       <div className="mt-7 grid gap-5 md:mt-10 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-start md:gap-5">
         {steps.map((step, i) => (

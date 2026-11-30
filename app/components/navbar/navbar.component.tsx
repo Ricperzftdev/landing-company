@@ -5,10 +5,10 @@ import { Logo } from "../common/logo.component";
 import { Button } from "../common/button.component";
 
 const links = [
-  { label: "Inicio", id: "inicio" },
-  { label: "Servicios", id: "servicios" },
-  { label: "Portafolio", id: "portafolio" },
-  { label: "Contacto", id: "contacto" },
+  { label: "Home", id: "inicio" },
+  { label: "Services", id: "servicios" },
+  { label: "Portfolio", id: "portafolio" },
+  { label: "Contact", id: "contacto" },
 ];
 
 export const NavBar = () => {
@@ -96,7 +96,7 @@ export const NavBar = () => {
       <div className="container-site flex h-16 items-center justify-between gap-6">
         <Logo />
         <nav
-          aria-label="Navegación principal"
+          aria-label="Main navigation"
           className="hidden items-center gap-8 md:flex"
         >
           {links.map((link) => (
@@ -111,14 +111,14 @@ export const NavBar = () => {
           ))}
         </nav>
         <div className="hidden md:block">
-          <Button href="#contacto">Solicitar propuesta</Button>
+          <Button href="#contacto">Request a proposal</Button>
         </div>
         <details className="relative md:hidden">
           <summary className="cursor-pointer list-none rounded-lg border border-border px-3 py-2 text-sm font-semibold text-heading">
-            Menú
+            Menu
           </summary>
           <nav
-            aria-label="Navegación móvil"
+            aria-label="Mobile navigation"
             className="absolute right-0 z-30 mt-2 flex w-48 flex-col rounded-xl border border-border bg-white p-2 shadow-card-hover"
           >
             {links.map((link) => (

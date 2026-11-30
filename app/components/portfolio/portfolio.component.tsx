@@ -6,17 +6,17 @@ const projects = [
   {
     image: "/images/project-01.jpg",
     name: "SaborCasero",
-    description: "Landing page para un servicio de comida a domicilio.",
+    description: "Landing page for a food delivery service.",
   },
   {
     image: "/images/project-02.jpg",
     name: "Dermovital",
-    description: "Landing page para un centro de estética.",
+    description: "Landing page for a beauty center.",
   },
   {
     image: "/images/project-03.jpg",
     name: "ConstruyeHoy",
-    description: "Landing page para una empresa de remodelaciones.",
+    description: "Landing page for a home renovation company.",
   },
 ];
 
@@ -26,7 +26,7 @@ export const Portfolio = () => {
       id="portafolio"
       className="container-site scroll-mt-20 py-7 md:py-10"
     >
-      <Heading eyebrow="Portafolio" title="Algunos proyectos" />
+      <Heading eyebrow="Portfolio" title="Selected projects" />
       <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
         {projects.map((project) => (
           <article
@@ -36,7 +36,7 @@ export const Portfolio = () => {
             <div className="relative h-37.5 overflow-hidden md:h-30">
               <Image
                 src={project.image}
-                alt={`Imagen de ejemplo del proyecto ${project.name}`}
+                alt={`Example image for the ${project.name} project`}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover"
@@ -53,7 +53,7 @@ export const Portfolio = () => {
                 href={project.image}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Ver imagen del proyecto ${project.name}`}
+                aria-label={`View image of the ${project.name} project`}
                 className="mt-1 shrink-0 text-primary"
               >
                 <Icon name="external" className="h-4 w-4" />

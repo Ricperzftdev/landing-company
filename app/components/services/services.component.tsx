@@ -4,20 +4,20 @@ import { Icon } from "../common/icon.component";
 const services = [
   {
     icon: "monitor" as const,
-    title: "Diseño",
-    description: "Páginas modernas, claras y alineadas con tu marca.",
+    title: "Design",
+    description: "Modern, clear pages tailored to your brand.",
   },
   {
     icon: "code" as const,
-    title: "Desarrollo",
+    title: "Development",
     description:
-      "Landing pages rápidas, seguras y adaptadas a todos los dispositivos.",
+      "Fast, secure landing pages built for every device.",
   },
   {
     icon: "chart" as const,
-    title: "Optimización",
+    title: "Optimization",
     description:
-      "Estructura y contenidos pensados para convertir más visitas en clientes.",
+      "Structure and content designed to turn more visitors into customers.",
   },
 ];
 
@@ -25,9 +25,9 @@ export const Services = () => {
   return (
     <section id="servicios" className="container-site scroll-mt-20 py-8 md:py-10">
       <Heading
-        eyebrow="Servicios"
-        title="Lo que hacemos"
-        subtitle="Landing pages completas, simples y efectivas para tu negocio."
+        eyebrow="Services"
+        title="What we do"
+        subtitle="Complete, simple, effective landing pages for your business."
       />
       <div className="mt-6 grid gap-4 md:mt-10 md:grid-cols-3 md:gap-5">
         {services.map((service) => (

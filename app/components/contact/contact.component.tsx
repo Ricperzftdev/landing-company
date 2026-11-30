@@ -6,18 +6,18 @@ export const Contact = () => {
       <div className="flex flex-col items-start justify-between gap-5 rounded-panel bg-primary-light px-6 py-5 md:flex-row md:items-center md:px-11">
         <div>
           <h2 className="text-xl font-extrabold md:text-[21px]">
-            ¿Te gustaría una landing page para tu negocio?
+            Want a landing page for your business?
           </h2>
           <p className="mt-1 text-sm">
-            Conversemos sobre tu proyecto y te enviamos una propuesta sin
-            compromiso.
+            Tell us about your project, and we'll send you a proposal with no
+            obligation.
           </p>
         </div>
         <Button
-          href="mailto:contacto@impulsaweb.com?subject=Solicitud%20de%20propuesta"
+          href="mailto:contacto@impulsaweb.com?subject=Request%20for%20a%20proposal"
           arrow
         >
-          Solicitar propuesta
+          Request a proposal
         </Button>
       </div>
     </section>

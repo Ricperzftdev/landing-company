@@ -8,13 +8,13 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "ImpulsaWeb | Landing pages para negocios",
-  description: "Landing pages claras, rápidas y pensadas para convertir visitas en clientes.",
+  title: "ImpulsaWeb | Landing pages for businesses",
+  description: "Clear, fast landing pages designed to turn visitors into customers.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${plusJakartaSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${plusJakartaSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
