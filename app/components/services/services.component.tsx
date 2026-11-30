@@ -23,13 +23,13 @@ const services = [
 
 export const Services = () => {
   return (
-    <section id="servicios" className="container-site scroll-mt-20 py-8 md:py-4">
+    <section id="servicios" className="container-site scroll-mt-20 py-8 md:py-10">
       <Heading
         eyebrow="Servicios"
         title="Lo que hacemos"
         subtitle="Landing pages completas, simples y efectivas para tu negocio."
       />
-      <div className="mt-6 grid gap-4 md:mt-4 md:grid-cols-3 md:gap-5">
+      <div className="mt-6 grid gap-4 md:mt-10 md:grid-cols-3 md:gap-5">
         {services.map((service) => (
           <article key={service.title} className="service-card min-h-37">
             <span className="mb-2.5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-light text-primary">

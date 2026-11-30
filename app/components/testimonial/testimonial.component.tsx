@@ -2,9 +2,9 @@
 
 export const Testimonial = () => {
   return (
-    <section className="container-site py-6 md:py-4">
+    <section className="container-site py-6 md:py-10">
       <Heading eyebrow="Testimonio" title="Lo que dicen nuestros clientes" />
-      <figure className="mx-auto mt-5 flex max-w-143.75 flex-col items-center gap-4 rounded-card border border-border bg-surface px-7 py-4 sm:flex-row sm:gap-8">
+      <figure className="mx-auto mt-10 flex max-w-143.75 flex-col items-center gap-4 rounded-card border border-border bg-surface px-7 py-4 sm:flex-row sm:gap-8">
         <div
           className="flex h-22 w-22 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#dbe6f5] to-[#a5b9d7] text-2xl font-bold text-heading"
           aria-hidden="true"

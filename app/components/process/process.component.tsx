@@ -18,13 +18,13 @@ const steps = [
 
 export const Process = () => {
   return (
-    <section className="container-site py-7 md:py-5">
+    <section className="container-site py-7 md:py-10">
       <Heading
         eyebrow="Nuestro proceso"
         title="Así trabajamos"
         subtitle="Un proceso simple, cercano y sin complicaciones."
       />
-      <div className="mt-7 grid gap-5 md:mt-4 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-start md:gap-5">
+      <div className="mt-7 grid gap-5 md:mt-10 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-start md:gap-5">
         {steps.map((step, i) => (
           <div key={step.title} className="contents">
             <div className="flex gap-5">

@@ -24,10 +24,10 @@ export const Portfolio = () => {
   return (
     <section
       id="portafolio"
-      className="container-site scroll-mt-20 py-7 md:py-5"
+      className="container-site scroll-mt-20 py-7 md:py-10"
     >
       <Heading eyebrow="Portafolio" title="Algunos proyectos" />
-      <div className="mt-6 grid gap-4 md:grid-cols-3 md:gap-5">
+      <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
         {projects.map((project) => (
           <article
             key={project.name}
