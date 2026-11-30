@@ -1,18 +1,104 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme inline {
+  /* Brand colors */
+  --color-primary: #0d62f3;
+  --color-primary-hover: #0952d1;
+  --color-primary-light: #ebf2fe;
+
+  /* Text colors */
+  --color-heading: #141f37;
+  --color-body: #495267;
+  --color-muted: #64748b;
+
+  /* Backgrounds */
+  --color-background: #ffffff;
+  --color-surface: #f8fafc;
+  --color-border: #e2e8f0;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  /* Font sizes */
+  --text-hero: 3.5rem;
+  --text-hero--line-height: 1.15;
+  --text-hero--letter-spacing: -0.04em;
+
+  --text-section: 2.25rem;
+  --text-section--line-height: 1.2;
+  --text-section--letter-spacing: -0.03em;
+
+  /* Border radius */
+  --radius-button: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-panel: 1rem;
+
+  /* Shadows */
+  --shadow-card: 0 4px 16px rgb(20 31 55 / 0.06);
+  --shadow-card-hover: 0 8px 24px rgb(20 31 55 / 0.1);
+  --shadow-button: 0 4px 10px rgb(13 98 243 / 0.15);
+
+  /* Layout */
+  --container-site: 75rem;
+  --spacing-section: 5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-family-sans: "Plus Jakarta Sans", sans-serif;
+@layer base {
+  body {
+    @apply bg-background text-body font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-heading font-bold tracking-tight;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-6;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center
+           gap-2 rounded-button bg-primary
+           px-6 py-3 text-sm font-semibold text-white
+           transition-colors duration-200
+           hover:bg-primary-hover;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center
+           gap-2 rounded-button border border-primary
+           px-6 py-3 text-sm font-semibold text-primary
+           transition-colors duration-200
+           hover:bg-primary-light;
+  }
+
+  .service-card {
+    @apply rounded-card border border-border
+           bg-background p-6 shadow-card
+           transition-shadow duration-200
+           hover:shadow-card-hover;
+  }
+
+  .section-label {
+    @apply text-sm font-bold uppercase
+           tracking-widest text-primary;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-section font-extrabold;
+  }
+
+  .section {
+    @apply py-12 md:py-section;
+  }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-family-sans);
+  font-family: var(--font-sans);
 }
