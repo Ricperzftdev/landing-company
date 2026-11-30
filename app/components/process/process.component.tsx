@@ -1,5 +1,6 @@
 ﻿import { Heading } from "../common/heading.component";
 import { Icon } from "../common/icon.component";
+import { Reveal } from "../common/reveal.component";
 
 const steps = [
   {
@@ -19,12 +20,14 @@ const steps = [
 export const Process = () => {
   return (
     <section className="container-site py-7 md:py-10">
-      <Heading
-        eyebrow="Our process"
-        title="How we work"
-        subtitle="A simple, personal process without the hassle."
-      />
-      <div className="mt-7 grid gap-5 md:mt-10 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-start md:gap-5">
+      <Reveal>
+        <Heading
+          eyebrow="Our process"
+          title="How we work"
+          subtitle="A simple, personal process without the hassle."
+        />
+      </Reveal>
+      <Reveal className="mt-7 grid gap-5 md:mt-10 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-start md:gap-5">
         {steps.map((step, i) => (
           <div key={step.title} className="contents">
             <div className="flex gap-5">
@@ -46,7 +49,7 @@ export const Process = () => {
             )}
           </div>
         ))}
-      </div>
+      </Reveal>
     </section>
   );
 }

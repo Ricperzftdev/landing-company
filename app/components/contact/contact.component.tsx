@@ -1,9 +1,10 @@
 ﻿import { Button } from "../common/button.component";
+import { Reveal } from "../common/reveal.component";
 
 export const Contact = () => {
   return (
     <section id="contacto" className="container-site scroll-mt-20 py-5">
-      <div className="flex flex-col items-start justify-between gap-5 rounded-panel bg-primary-light px-6 py-5 md:flex-row md:items-center md:px-11">
+      <Reveal className="flex flex-col items-start justify-between gap-5 rounded-panel bg-primary-light px-6 py-5 md:flex-row md:items-center md:px-11">
         <div>
           <h2 className="text-xl font-extrabold md:text-[21px]">
             Want a landing page for your business?
@@ -19,7 +20,7 @@ export const Contact = () => {
         >
           Request a proposal
         </Button>
-      </div>
+      </Reveal>
     </section>
   );
 }
