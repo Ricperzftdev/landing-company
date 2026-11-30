@@ -3,6 +3,7 @@ import {
   FiBarChart2,
   FiCode,
   FiExternalLink,
+  FiMenu,
   FiMonitor,
 } from "react-icons/fi";
 
@@ -10,7 +11,7 @@ export const Icon = ({
   name,
   className = "",
 }: {
-  name: "arrow" | "monitor" | "code" | "chart" | "external";
+  name: "arrow" | "monitor" | "code" | "chart" | "external" | "menu";
   className?: string;
 }) => {
   const icons = {
@@ -19,6 +20,7 @@ export const Icon = ({
     code: FiCode,
     chart: FiBarChart2,
     external: FiExternalLink,
+    menu: FiMenu,
   };
   const Component = icons[name];
   return <Component aria-hidden="true" className={className} />;

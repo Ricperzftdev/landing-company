@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "../common/logo.component";
 import { Button } from "../common/button.component";
+import { Icon } from "../common/icon.component";
 
 const links = [
   { label: "Home", id: "inicio" },
@@ -13,6 +14,7 @@ const links = [
 
 export const NavBar = () => {
   const [activeId, setActiveId] = useState("inicio");
+  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -78,16 +80,36 @@ export const NavBar = () => {
       scheduleUpdate();
     };
 
+    const closeMenuOnOutsideClick = (event: PointerEvent) => {
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(event.target as Node)
+      ) {
+        mobileMenuRef.current.open = false;
+      }
+    };
+
+    const closeMenuOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && mobileMenuRef.current?.open) {
+        mobileMenuRef.current.open = false;
+        mobileMenuRef.current.querySelector("summary")?.focus();
+      }
+    };
+
     updateActiveLink();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
     document.addEventListener("click", handleAnchorClick);
+    document.addEventListener("pointerdown", closeMenuOnOutsideClick);
+    document.addEventListener("keydown", closeMenuOnEscape);
 
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
       document.removeEventListener("click", handleAnchorClick);
+      document.removeEventListener("pointerdown", closeMenuOnOutsideClick);
+      document.removeEventListener("keydown", closeMenuOnEscape);
     };
   }, []);
 
@@ -113,20 +135,23 @@ export const NavBar = () => {
         <div className="hidden md:block">
           <Button href="#contacto">Request a proposal</Button>
         </div>
-        <details className="relative md:hidden">
-          <summary className="cursor-pointer list-none rounded-lg border border-border px-3 py-2 text-sm font-semibold text-heading">
-            Menu
+        <details ref={mobileMenuRef} className="relative md:hidden">
+          <summary
+            aria-label="Open navigation menu"
+            className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border border-border text-heading transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden"
+          >
+            <Icon name="menu" className="h-6 w-6" />
           </summary>
           <nav
             aria-label="Mobile navigation"
-            className="absolute right-0 z-30 mt-2 flex w-48 flex-col rounded-xl border border-border bg-white p-2 shadow-card-hover"
+            className="absolute right-0 top-full z-50 mt-3 flex w-56 flex-col rounded-xl border border-border bg-white p-2 shadow-card-hover"
           >
             {links.map((link) => (
               <a
                 key={link.id}
                 href={`#${link.id}`}
                 aria-current={activeId === link.id ? "location" : undefined}
-                className={`rounded-md px-3 py-2 text-sm hover:bg-primary-light hover:text-primary ${activeId === link.id ? "bg-primary-light font-semibold text-primary" : ""}`}
+                className={`rounded-md px-3 py-2.5 text-sm hover:bg-primary-light hover:text-primary ${activeId === link.id ? "bg-primary-light font-semibold text-primary" : ""}`}
               >
                 {link.label}
               </a>

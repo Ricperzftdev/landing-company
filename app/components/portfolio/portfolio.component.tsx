@@ -54,7 +54,7 @@ export const Portfolio = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`View image of the ${project.name} project`}
-                className="mt-1 shrink-0 text-primary"
+                className="mt-1 shrink-0 text-primary bg-primary-light rounded-md p-1 transition-colors hover:bg-primary-hover hover:text-primary-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <Icon name="external" className="h-4 w-4" />
               </a>
