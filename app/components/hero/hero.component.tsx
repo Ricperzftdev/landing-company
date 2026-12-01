@@ -1,13 +1,15 @@
 import Image from "next/image";
 import { Button } from "../common/button.component";
 import { Reveal } from "../common/reveal.component";
+import { HeroBackground } from "./hero-background.component";
 
 export const Hero = () => {
   return (
     <section
       id="inicio"
-      className="container-site grid scroll-mt-20 items-center gap-5 pb-8 pt-10 md:min-h-102.5 md:grid-cols-[.95fr_1.05fr] md:gap-0 md:pb-3 md:pt-6"
+      className="container-site relative isolate grid scroll-mt-20 items-center gap-5 pb-8 pt-10 md:min-h-102.5 md:grid-cols-[.95fr_1.05fr] md:gap-0 md:pb-3 md:pt-6"
     >
+      <HeroBackground />
       <Reveal className="relative z-10 max-w-118.75">
         <span className="inline-flex rounded-full bg-primary-light px-3 py-1 text-sm font-semibold text-primary">
           Landing pages for businesses
@@ -29,9 +31,9 @@ export const Hero = () => {
           </Button>
         </div>
       </Reveal>
-      <Reveal className="relative mx-auto w-full max-w-137.5" delay={120}>
+      <Reveal className="relative z-10 mx-auto w-full max-w-137.5" delay={120}>
         <Image
-          src="/images/hero-laptop.png"
+          src="/images/hero-laptop-img.png"
           alt="Laptop displaying an example fitness landing page"
           width={1447}
           height={1087}
