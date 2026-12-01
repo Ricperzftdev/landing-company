@@ -9,7 +9,10 @@ import {
   FiMonitor,
   FiPause,
   FiPlay,
+  FiUsers,
+  FiZap,
 } from "react-icons/fi";
+import { LuHandshake } from "react-icons/lu";
 
 export const Icon = ({
   name,
@@ -25,7 +28,10 @@ export const Icon = ({
     | "previous"
     | "next"
     | "pause"
-    | "play";
+    | "play"
+    | "users"
+    | "zap"
+    | "handshake";
   className?: string;
 }) => {
   const icons = {
@@ -39,6 +45,9 @@ export const Icon = ({
     next: FiChevronRight,
     pause: FiPause,
     play: FiPlay,
+    users: FiUsers,
+    zap: FiZap,
+    handshake: LuHandshake,
   };
   const Component = icons[name];
   return <Component aria-hidden="true" className={className} />;
