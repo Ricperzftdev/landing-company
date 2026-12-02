@@ -8,7 +8,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Nari Tech | Landing pages for businesses",
+  title: "NaRi Digital | Landing pages for businesses",
   description: "Clear, fast landing pages designed to turn visitors into customers.",
   manifest: "/favicon/site.webmanifest",
   icons: {
