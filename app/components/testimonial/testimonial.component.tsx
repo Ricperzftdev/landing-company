@@ -47,10 +47,6 @@ export const Testimonial = () => {
       </Reveal>
       <Reveal className="mx-auto mt-10 max-w-143.75">
         <TestimonialCarousel testimonials={testimonials} />
-        <p className="mt-3 text-center text-xs text-muted">
-          Sample reviews are illustrative and should be replaced with verified
-          client feedback.
-        </p>
       </Reveal>
     </section>
   );

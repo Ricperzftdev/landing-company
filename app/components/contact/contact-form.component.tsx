@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { Icon } from "../common/icon.component";
 
 const contactAddress = "contacto@impulsaweb.com";
@@ -8,7 +8,7 @@ const contactAddress = "contacto@impulsaweb.com";
 export const ContactForm = () => {
   const [message, setMessage] = useState("");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const form = new FormData(event.currentTarget);
@@ -39,7 +39,7 @@ export const ContactForm = () => {
   return (
     <form onSubmit={handleSubmit} className="mt-5 space-y-4 sm:mt-7 sm:space-y-5 md:mt-8 md:space-y-6">
       <div>
-        <label htmlFor="contact-name" className="block text-sm font-bold text-heading sm:text-base md:text-lg">
+        <label htmlFor="contact-name" className="block text-sm font-bold text-heading sm:text-base">
           Name <span aria-hidden="true">*</span>
         </label>
         <input
@@ -53,7 +53,7 @@ export const ContactForm = () => {
         />
       </div>
       <div>
-        <label htmlFor="contact-business" className="block text-sm font-bold text-heading sm:text-base md:text-lg">
+        <label htmlFor="contact-business" className="block text-sm font-bold text-heading sm:text-base">
           Business
         </label>
         <input
@@ -66,7 +66,7 @@ export const ContactForm = () => {
         />
       </div>
       <div>
-        <label htmlFor="contact-email" className="block text-sm font-bold text-heading sm:text-base md:text-lg">
+        <label htmlFor="contact-email" className="block text-sm font-bold text-heading sm:text-base">
           Email address <span aria-hidden="true">*</span>
         </label>
         <input
@@ -80,7 +80,7 @@ export const ContactForm = () => {
         />
       </div>
       <div>
-        <label htmlFor="contact-project" className="block text-sm font-bold text-heading sm:text-base md:text-lg">
+        <label htmlFor="contact-project" className="block text-sm font-bold text-heading sm:text-base">
           Tell us about your project <span aria-hidden="true">*</span>
         </label>
         <textarea
@@ -94,7 +94,7 @@ export const ContactForm = () => {
       </div>
       <button
         type="submit"
-        className="flex h-13 w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-5 text-base font-bold text-white shadow-button transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-16 sm:gap-3 sm:rounded-[14px] sm:px-6 sm:text-lg"
+        className="flex h-13 w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-5 text-base font-bold text-white shadow-button transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-14 sm:gap-3 sm:px-6"
       >
         Send request
         <Icon name="arrow" className="h-5 w-5 sm:h-6 sm:w-6" />
