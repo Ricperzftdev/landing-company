@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ImpulsaWeb
 
-## Getting Started
+Landing page hecha con Next.js y preparada para desplegarse en Cloudflare Workers mediante vinext.
 
-First, run the development server:
+## Requisitos
+
+- Node.js 22.18 o superior
+- pnpm 10.15.0
+- Una cuenta de Cloudflare para el despliegue
+
+## Desarrollo local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev:vinext
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+El servidor de vinext abre en `http://localhost:3001`. Los comandos originales de Next.js (`pnpm dev` y `pnpm build`) siguen disponibles.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build y despliegue en Workers
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm build:vinext
+pnpm deploy:vinext
+```
 
-## Learn More
+El primer despliegue pedirá iniciar sesión en Cloudflare. El Worker se llama `landing-company` y está definido en `cloudflare.config.ts`. El comando de despliegue publica el sitio; ejecútalo solo cuando quieras hacerlo público.
 
-To learn more about Next.js, take a look at the following resources:
+La aplicación ya puede añadir rutas de servidor dentro de `app/api/` para procesar solicitudes desde el mismo dominio. El formulario de contacto aún usa `mailto:`; para recibir mensajes directamente hay que implementar una ruta de servidor y conectar un servicio de correo. Las credenciales se guardan como secretos del Worker, nunca en el código del navegador.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+vinext está en beta. Antes de usar funciones nuevas de Next.js, comprueba su compatibilidad en la [guía de Cloudflare](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/).
