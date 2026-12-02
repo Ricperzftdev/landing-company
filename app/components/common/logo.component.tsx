@@ -11,7 +11,7 @@ export const Logo = () => {
         <span className="h-5.75 w-1.75 rotate-6 rounded-full bg-primary" />
       </span>
       <span>
-        Impulsa<span className="text-primary">Web</span>
+        NaRi <span className="text-primary">Tech</span>.
       </span>
     </a>
   );

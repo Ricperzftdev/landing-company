@@ -5,19 +5,22 @@ import { Reveal } from "../common/reveal.component";
 
 const projects = [
   {
-    image: "/images/project-01.jpg",
-    name: "SaborCasero",
+    image: "/images/olt-banner.jpg",
+    name: "OLT Printworks",
     description: "Landing page for a food delivery service.",
+    link: "https://oltprintworks.co.uk/",
   },
   {
-    image: "/images/project-02.jpg",
-    name: "Dermovital",
+    image: "/images/noble-edge-banner.jpg",
+    name: "Noble Edge",
     description: "Landing page for a beauty center.",
+    link: "https://noble-edge.com/",
   },
   {
-    image: "/images/project-03.jpg",
-    name: "ConstruyeHoy",
+    image: "/images/jfg-banner.jpg",
+    name: "Jones Family Group",
     description: "Landing page for a home renovation company.",
+    link: "https://jfguk.com/",
   },
 ];
 
@@ -51,10 +54,10 @@ export const Portfolio = () => {
                   </p>
                 </div>
                 <a
-                  href={project.image}
+                  href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`View image of the ${project.name} project`}
+                  aria-label={`View details of the ${project.name} project`}
                   className="mt-1 shrink-0 text-primary bg-primary-light rounded-md p-1 transition-colors hover:bg-primary-hover hover:text-primary-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <Icon name="external" className="h-4 w-4" />
@@ -66,5 +69,4 @@ export const Portfolio = () => {
       </div>
     </section>
   );
-}
-
+};
