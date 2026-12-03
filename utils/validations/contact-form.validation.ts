@@ -29,12 +29,12 @@ const getContactFormErrors = (error: z.ZodError): ContactFormErrors => {
 
 export const validateContactForm = (data: unknown) => {
   if (contactFormSchema.validate(data)) {
-    return { success: true } as const;
+    return { success: true, data: contactFormSchema.parse(data) } as const;
   }
 
   const result = contactFormSchema.safeParse(data);
   if (result.success) {
-    return { success: true } as const;
+    return { success: true, data: result.data } as const;
   }
 
   return {
